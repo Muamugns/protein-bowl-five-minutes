@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
 """One Bowl, Five Minutes: Best High-Protein Snack.
 
-Writes a single vivid recipe line to entry.txt in the output
-directory and prints it. The output directory defaults to
-/output and can be overridden with MAKEFUN_OUTPUT_DIR.
+Writes one vivid plain-text recipe line (max 180 chars, single line)
+for the best 5-minute high-protein snack bowl with everyday ingredients
+to entry.txt in the output directory, and prints it. The output
+directory defaults to /output and can be overridden with
+MAKEFUN_OUTPUT_DIR.
 """
-
 import os
 from pathlib import Path
 
 LINE = (
-    "5-min bowl: swirl 200g Greek yogurt + 100g cottage cheese "
-    "+ 2 tbsp peanut butter; crown banana coins, icy berries, "
-    "honey drizzle, crushed peanuts — creamy-crunchy, ~38g protein."
+    "Whisk 200g Greek yogurt + cottage cheese, fold in tuna, diced "
+    "cucumber, lemon zest, chili crisp & almonds; crown with a jammy "
+    "egg + herbs - creamy-crunchy, 42g protein, 5 min."
 )
-
-# The bounty caps the entry at one line of at most 180 characters.
-assert "\n" not in LINE and len(LINE) <= 180, len(LINE)
 
 
 def main() -> None:
+    # Guard the bounty format before writing anything.
+    assert "\n" not in LINE, "entry must be a single line"
+    assert len(LINE) <= 180, f"entry too long: {len(LINE)} > 180"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
